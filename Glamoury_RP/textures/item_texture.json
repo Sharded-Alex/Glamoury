@@ -1,0 +1,8 @@
+{
+  "resource_pack_name": "vanilla",
+  "texture_data": {
+    "natural_ash": {
+      "textures": "textures/items/powders/natural_ash.png"
+    }
+  }
+}
