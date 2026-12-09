@@ -1,0 +1,55 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glamoury BP",
+    "description": "Fall into the puddle that is witchcraft and sink beneath the ocean that lies below...",
+    "uuid": "39ef95ce-89b2-4172-a00c-9fa01015883e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "846d4cd7-3300-41de-9396-503e07425f36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+			"uuid": "37385aaa-2af4-4a30-87c8-3c784ea6d092",
+			"version": [
+				1,
+				1,
+				0
+			],
+			"type": "script",
+			"language": "javascript",
+			"entry": "scripts/Main.js"
+    }
+  ],
+  "dependencies": [
+		{
+			"uuid": "9713d8da-447b-47b3-8462-d9465dea0a26",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+  ],
+  "metadata": {
+    "authors": [
+      "SpicyShelduck (Shelcat)"
+    ]
+  }
+}

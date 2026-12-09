@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glamoury RP",
+    "description": "Even reality can be beguiled with the right words.",
+    "uuid": "9713d8da-447b-47b3-8462-d9465dea0a26",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d7bb5fd8-2365-420c-b24c-db632dab665b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+		{
+			"uuid": "39ef95ce-89b2-4172-a00c-9fa01015883e",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "2.0.0"
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "2.10.0"
+		}
+  ],
+  "metadata": {
+    "authors": [
+      "SpicyShelduck (Shelcat)"
+    ]
+  }
+}
