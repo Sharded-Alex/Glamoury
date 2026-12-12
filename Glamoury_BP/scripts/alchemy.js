@@ -21,6 +21,7 @@ function generateMundaneAlchemyResult(block, cauldron, itemType, augments) {
       }
       
       if (augmentInfo.overwriteEffectType != undefined && augmentInfo.overwriteEffectType[intendedResult.effectType] != undefined) {
+        console.warn(intendedResult.effectType + " -> " + augmentInfo.overwriteEffectType[intendedResult.effectType]);
         intendedResult.effectType = augmentInfo.overwriteEffectType[intendedResult.effectType];
       }
     } else {
@@ -116,7 +117,10 @@ system.beforeEvents.startup.subscribe(i => {
           }
         }
       }
-      
+
+      if (!brewedItem) {
+        itemsToRemove.push(itemsInCauldron[0]);
+      }
       // Eat items used
       for (let removed of itemsToRemove) {
         let reagentPos = removed.getAABB().center;
@@ -127,9 +131,7 @@ system.beforeEvents.startup.subscribe(i => {
           block.dimension.spawnItem(removedItem, reagentPos);
         }
       }
-      console.warn("item nom nommed");
 
-      console.warn(`Item in Cauldron: ${brewedItem}`);
       generateMundaneAlchemyResult(block, cauldronData, brewedItem, itemAugmentsFound);
     }
   })
