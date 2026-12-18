@@ -1,10 +1,40 @@
 import { world, Potions, MolangVariableMap, system, ItemStack } from "@minecraft/server";
-import { mundaneAlchemyRecipes } from "./data_scripts/mundaneAlchemyRecipes.js";
+import { mundaneAlchemyRecipes, potionTypeColors } from "./data_scripts/mundaneAlchemyRecipes.js";
+
+function doSmokeParticles(block, potionType) {
+  let particlePos = block.center();
+  let particleMap = new MolangVariableMap();
+  let color = null;
+  
+  for (let [k, c] of Object.entries(potionTypeColors)) {
+    if (potionType.endsWith(k)) {
+      color = c;
+      break;
+    }
+  }
+
+  if (color == null) {
+    return;
+  }
+  // Set particle properties
+  particleMap.setColorRGB("variable.potion_color", color);
+  // Spawn particles
+  block.dimension.spawnParticle("glmr:mutate_brew", particlePos, particleMap);
+  // Play sounds
+  block.dimension.playSound("cauldron.explode", particlePos, {
+    pitch: 1.25
+  });
+  block.dimension.playSound("random.potion.brewed", particlePos, {
+    pitch: 0.75
+  });
+}
 
 function generateMundaneAlchemyResult(block, cauldron, itemType, augments) {
+  cauldron.fillLevel = 2;
   // Check if ingredient exists in pool; if not, thick Potion
   if (itemType == null) {
     cauldron.setPotion(Potions.resolve("minecraft:thick", "Consume"));
+    doSmokeParticles(block, "minecraft:thick");
     return;
   }
   let ingredientRecipe = mundaneAlchemyRecipes[itemType];
@@ -33,11 +63,13 @@ function generateMundaneAlchemyResult(block, cauldron, itemType, augments) {
   // Invalid item was brewed into potion so turn it into thick potion
   if (invalidElement) {
     cauldron.setPotion(Potions.resolve("minecraft:thick", intendedResult.deliveryType));
+    doSmokeParticles(block, "minecraft:thick");
     return;
   }
   
   // Turn cauldron water into potion
   cauldron.setPotion(Potions.resolve(intendedResult.effectType, intendedResult.deliveryType));
+  doSmokeParticles(block, intendedResult.effectType);
 }
 
 system.beforeEvents.startup.subscribe(i => {
@@ -48,23 +80,11 @@ system.beforeEvents.startup.subscribe(i => {
     onUseOn: event => {
       const item = event.itemStack;
       const player = event.source;
+      const slot = player.selectedSlotIndex;
       const block = event.block;
 
       // If not cauldron, don't bother finishing this trail of code.
       if (block.typeId != "minecraft:cauldron") {
-        return;
-      }
-
-      if (player.isSneaking) {
-        console.warn("ALL DELIVERY TYPES")
-        for (let pD of Potions.getAllDeliveryTypes()) {
-          console.warn(pD.id);
-        }
-        console.warn("")
-        console.warn("ALL POTION EFFECT TYPES")
-        for (let pE of Potions.getAllEffectTypes()) {
-          console.warn(pE.id);
-        }
         return;
       }
       
@@ -72,12 +92,12 @@ system.beforeEvents.startup.subscribe(i => {
       let cauldronData = block.getComponent("minecraft:fluid_container");
       // Cauldron has water?
       if (Math.floor(cauldronData.fillLevel/2) < 1) {
-        console.warn("Not enough water!");
+        player.sendMessage("§c[!]§r There is not enough water in the Cauldron.");
         return;
       }
       // Is it ACTUALLY Water?
       if (cauldronData.getFluidType() != "Water") {
-        console.warn("It's not filled with Water!");
+        player.sendMessage("§c[!]§r Only Water can be used for Mundane Alchemy.");
         return;
       }
       
@@ -94,7 +114,6 @@ system.beforeEvents.startup.subscribe(i => {
       let itemAugmentsFound = [];
       // If more than 5 items, exit from the code
       if (itemsInCauldron.length > 5) {
-        console.warn("Too many things in Cauldron");
         return;
       }
 
@@ -130,6 +149,25 @@ system.beforeEvents.startup.subscribe(i => {
           removedItem.amount = removedItem.amount - 1;
           block.dimension.spawnItem(removedItem, reagentPos);
         }
+      }
+
+      // Eat natural ash;
+      if (slot === player.selectedSlotIndex) {
+        // Decrement item stack if player is not in Creative Mode;
+        // * May need a function.
+        if (player.getGameMode() != "Creative") {
+          if (item.amount > 1) {
+            item.amount = item.amount - 1;
+            player.getComponent("minecraft:inventory").container.setItem(slot, item);
+          } else {
+            player.getComponent("minecraft:inventory").container.setItem(slot, undefined);
+          }
+        }
+
+        // Play some kind of appropriate sound. In this case, sand.
+        block.dimension.playSound("dig.sand", block.center(), {
+          pitch: 1.3
+        });
       }
 
       generateMundaneAlchemyResult(block, cauldronData, brewedItem, itemAugmentsFound);

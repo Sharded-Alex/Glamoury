@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "glmr:ash_from_burning_dark_oak"
+    },
+    "tags": ["campfire", "furnace"],
+    "input": "minecraft:dark_oak_sapling",
+    "unlock": [
+      {
+        "item": "minecraft:dark_oak_sapling",
+        "context": "AlwaysUnlocked"
+      }
+    ],
+    "output": "glmr:natural_ash"
+  }
+}

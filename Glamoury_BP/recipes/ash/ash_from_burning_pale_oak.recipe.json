@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "glmr:ash_from_burning_pale_oak"
+    },
+    "tags": ["campfire", "furnace"],
+    "input": "minecraft:pale_oak_sapling",
+    "unlock": [
+      {
+        "item": "minecraft:pale_oak_sapling",
+        "context": "AlwaysUnlocked"
+      }
+    ],
+    "output": "glmr:natural_ash"
+  }
+}

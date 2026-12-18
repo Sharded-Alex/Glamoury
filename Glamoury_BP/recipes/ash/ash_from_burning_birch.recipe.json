@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "glmr:ash_from_burning_birch"
+    },
+    "tags": ["campfire", "furnace"],
+    "input": "minecraft:birch_sapling",
+    "unlock": [
+      {
+        "item": "minecraft:birch_sapling",
+        "context": "AlwaysUnlocked"
+      }
+    ],
+    "output": "glmr:natural_ash"
+  }
+}

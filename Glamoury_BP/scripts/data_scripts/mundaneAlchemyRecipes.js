@@ -574,3 +574,121 @@ export const mundaneAlchemyRecipes = {
     }
   },
 }
+
+export const potionTypeColors = {
+  "awkward": {
+    red: 56/255,
+    green: 93/255,
+    blue: 198/255
+  },
+  "mundane": {
+    red: 56/255,
+    green: 93/255,
+    blue: 198/255
+  },
+  "thick": {
+    red: 56/255,
+    green: 93/255,
+    blue: 198/255
+  },
+  "swiftness": {
+    red: 51/255,
+    green: 235/255,
+    blue: 255/255
+  },
+  "slowness": {
+    red: 139/255,
+    green: 175/255,
+    blue: 224/255
+  },
+  "strength": {
+    red: 255/255,
+    green: 199/255,
+    blue: 0/255
+  },
+  "healing": {
+    red: 248/255,
+    green: 36/255,
+    blue: 35/255
+  },
+  "harming": {
+    red: 169/255,
+    green: 101/255,
+    blue: 106/255
+  },
+  "weakness": {
+    red: 72/255,
+    green: 77/255,
+    blue: 72/255
+  },
+  "poison": {
+    red: 135/255,
+    green: 163/255,
+    blue: 99/255
+  },
+  "leaping": {
+    red: 253/255,
+    green: 255/255,
+    blue: 132/255
+  },
+  "wither": {
+    red: 115/255,
+    green: 97/255,
+    blue: 86/255
+  },
+  "regeneration": {
+    red: 205/255,
+    green: 92/255,
+    blue: 171/255
+  },
+  "fire_resistance": {
+    red: 255/255,
+    green: 153/255,
+    blue: 0/255
+  },
+  "water_breathing": {
+    red: 152/255,
+    green: 218/255,
+    blue: 192/255
+  },
+  "invisibility": {
+    red: 246/255,
+    green: 246/255,
+    blue: 246/255
+  },
+  "nightvision": {
+    red: 194/255,
+    green: 255/255,
+    blue: 102/255
+  },
+  "slow_falling": {
+    red: 254/255,
+    green: 234/255,
+    blue: 214/255
+  },
+  "infested": {
+    red: 140/255,
+    green: 155/255,
+    blue: 140/255
+  },
+  "oozing": {
+    red: 153/255,
+    green: 255/255,
+    blue: 163/255
+  },
+  "weaving": {
+    red: 120/255,
+    green: 105/255,
+    blue: 90/255
+  },
+  "wind_charged": {
+    red: 189/255,
+    green: 201/255,
+    blue: 255/255
+  },
+  "freezing": {
+    red: 158/255,
+    green: 238/255,
+    blue: 238/255
+  }
+}

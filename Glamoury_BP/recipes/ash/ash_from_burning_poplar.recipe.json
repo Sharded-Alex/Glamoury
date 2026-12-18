@@ -1,0 +1,17 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "glmr:ash_from_burning_poplar"
+    },
+    "tags": ["campfire", "furnace"],
+    "input": "minecraft:poplar_sapling",
+    "unlock": [
+      {
+        "item": "minecraft:poplar_sapling",
+        "context": "AlwaysUnlocked"
+      }
+    ],
+    "output": "glmr:natural_ash"
+  }
+}
