@@ -1,6 +1,80 @@
 import { world, Potions, MolangVariableMap, system, ItemStack } from "@minecraft/server";
 import { mundaneAlchemyRecipes, potionTypeColors } from "./data_scripts/mundaneAlchemyRecipes.js";
 
+// Points to blocks that WOULD emit heat. Probably.
+const normalHeat = {
+  "minecraft:fire": {},
+  "minecraft:magma": {},
+  "minecraft:lit_furnace": {},
+  "minecraft:campfire": {
+    "states": {
+      "extinguished": "false"
+    }
+  },
+  "minecraft:copper_campfire": {
+    "states": {
+      "extinguished": "false"
+    }
+  }
+}
+const soulHeat = {
+  "minecraft:soul_fire": {},
+  "minecraft:soul_campfire": {
+    "states": {
+      "extinguished": "false"
+    }
+  }
+}
+function checkHeat(block, heatType = "normal") {
+  if (!block.isValid) {
+    return false;
+  }
+
+  try {
+    let blockBelow = block.below(1);
+    let blockType = blockBelow.typeId;
+    let blockStates = blockBelow.permutation.getAllStates();
+  
+    if (heatType == "normal") {
+      if (normalHeat[blockType] == undefined) {
+        return false;
+      }
+
+      let states = normalHeat[blockType].states;
+      // No states means that the block is fine as is;
+      if (states == undefined) {
+        return true;
+      }
+      
+      for (let [key, value] of Object.entries(states)) {
+        if (blockStates[key] != value) {
+          return false;
+        }
+      }
+    }
+    if (heatType == "soul") {
+      if (soulHeat[blockType] == undefined) {
+        return false;
+      }
+
+      let states = soulHeat[blockType].states;
+      // No states means that the block is fine as is;
+      if (states == undefined) {
+        return true;
+      }
+      
+      for (let [key, value] of Object.entries(states)) {
+        if (blockStates[key] != value) {
+          return false;
+        }
+      }
+    }
+  } catch (e) {
+    console.warn("Some kind of error");
+    console.warn(e);
+    return false;
+  }
+}
 function doSmokeParticles(block, potionType) {
   let particlePos = block.center();
   let particleMap = new MolangVariableMap();
@@ -37,7 +111,7 @@ function generateMundaneAlchemyResult(block, cauldron, itemType, augments) {
     doSmokeParticles(block, "minecraft:thick");
     return;
   }
-  let ingredientRecipe = mundaneAlchemyRecipes[itemType];
+  let ingredientRecipe = JSON.parse(JSON.stringify(mundaneAlchemyRecipes[itemType]));
   let intendedResult = ingredientRecipe.baseResult;
   let baseAugments = ingredientRecipe.augments;
 
@@ -98,6 +172,11 @@ system.beforeEvents.startup.subscribe(i => {
       // Is it ACTUALLY Water?
       if (cauldronData.getFluidType() != "Water") {
         player.sendMessage("§c[!]§r Only Water can be used for Mundane Alchemy.");
+        return;
+      }
+      // Is it heated properly?
+      if (!checkHeat(block)) {
+        player.sendMessage("§c[!]§r There's no heat under the cauldron.");
         return;
       }
       

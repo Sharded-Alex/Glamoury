@@ -3,6 +3,9 @@
   "texture_data": {
     "natural_ash": {
       "textures": "textures/items/powders/natural_ash.png"
+    },
+    "guidebook": {
+      "textures": "textures/items/book_of_mirrors.png"
     }
   }
 }

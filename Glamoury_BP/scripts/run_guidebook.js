@@ -34,6 +34,7 @@ function openBookOfMirrorsPage(page, reader) {
 
   // Entry bodies are an array of lines.
   // This concatonates them into a single string.
+  // console.warn("Body Array Length: " + entry[typeChosen].length)
   for (let line of entry[typeChosen]) {
     if (body == "") {
       body = body.concat(`${line}`);
@@ -106,7 +107,7 @@ world.afterEvents.itemUse.subscribe(e => {
   const item = e.itemStack;
   const player = e.source;
 
-  if (item.typeId == "minecraft:book" && item.amount == 1) {
+  if (item.typeId == "glmr:guide") {
     let key = player.getDynamicProperty("glmr:book_of_mirrors_entry");
 
     if (!key || player.isSneaking) {
@@ -170,7 +171,6 @@ world.afterEvents.playerInventoryItemChange.subscribe(e => {
   let player = e.player;
   let item = e.itemStack;
 
-  console.warn("changed item");
   if (item == undefined) {
     return;
   }
@@ -208,7 +208,7 @@ world.afterEvents.playerHotbarSelectedSlotChange.subscribe(e => {
   let player = e.player;
   let item = e.itemStack;
 
-  console.warn("changed item");
+  
   if (item == undefined) {
     return;
   }

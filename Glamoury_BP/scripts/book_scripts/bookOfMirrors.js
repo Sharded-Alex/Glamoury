@@ -1,10 +1,9 @@
 export const allUnlockTags = [
   // Info snippets and "story"
-  "glmr:curiosity",
   "glmr:fledgling",
-
-  // Entries
-  "glmr-entry:natural_ash"
+  "glmr:natural_dust",
+  "glmr:fledgling_alchemist",
+  "glmr:fledgling_flower_alchemist",
 ]
 export const scribedBooks = {
   "mundane_alchemy": {
@@ -37,6 +36,27 @@ export const progressionItemHeld = {
       "Natural Ash"
     ]
   },
+  "minecraft:potion": {
+    "required": [ "glmr:fledgling", 'glmr:natural_dust' ],
+    "tag": "glmr:fledgling_alchemist",
+    "unlocks": [
+      "Mundane Alchemy"
+    ]
+  },
+  "minecraft:red_mushroom": {
+    "required": [ "glmr:fledgling_alchemist" ],
+    "tag": "glmr:fledgling_flower_alchemist",
+    "unlocks": [
+      "Suspicious Brewing"
+    ]
+  },
+  "minecraft:brown_mushroom": {
+    "required": [ "glmr:fledgling_alchemist" ],
+    "tag": "glmr:fledgling_flower_alchemist",
+    "unlocks": [
+      "Suspicious Brewing"
+    ]
+  }
 }
 
 // The Book of Mirrors is a discovery focused guidebook that explains the mechanics of Glamyr as an add-on
@@ -63,7 +83,7 @@ export const bookOfMirrors = {
       },
       {
         "unlockTag": "glmr:fledgling_alchemist",
-        "hintTag": "glmr:fledgling",
+        "hintTag": "glmr:natural_ash",
         "name": "Alchemy",
         "icon": "textures/items/potion_bottle_damageBoost.png",
         "toPage": "alchemy.preface"
@@ -122,22 +142,85 @@ export const bookOfMirrors = {
       }
     ]
   },
-
+  
   // Alchemy
   "alchemy.preface": {
     "title": "The Alchemies",
     "lines": [
       "The Craft of Transformation, Transmutation, Cures and Poisons, both material and metaphysical, is not a particularly difficult path to follow. At least, not initially. Like many things, there are steps to potentially trip and fall down.",
+      "\n"
+    ],
+    "buttons": [
+      {
+        "unlockTag": "glmr:fledgling_alchemist",
+        "hintButtonTag": "glmr:natural_dust",
+        "name": "Mundane Alchemy",
+        "icon": "textures/items/potion_bottle_healthBoost.png",
+        "toPage": "alchemy.mundane_alchemy"
+      },
+      {
+        "name": "Back",
+        "icon": "textures/ui/book_arrowleft_default.png",
+        "toPage": "preface"
+      }
+    ]
+  },
+  "alchemy.mundane_alchemy": {
+    "entryTag": "glmr:fledgling_alchemist",
+    "hintTag": "glmr:natural_dust",
+    "title": "Mundane Alchemy",
+    "hint": [
+      "Cauldrons have been a traditional part of alchemy since, well, forever. The cauldrons you are used to do not have the capacity to create potions though. Or, to be more specific, that is what §oyou§r believe. Clearly, you've never tried using natural ash on a cauldron full of water with literally anything in it. If that isn't a form of alchemy, nothing is.",
       "",
-      "While there are other Crafts that transform and transmute, Alchemy focuses on these principles using tools like pots, Glamyr and fire. Alchemist witches brew regular potions, work with UUUU",
+      "Bottling and holding the contents might reveal something or maybe studying a potion.",
+      "\n"
+    ],
+    "lines": [
+      "Mundane Alchemy is a very simple form of a deeper Craft. It can only be used to create ordinary potions but that is §oalready§r a powerful use-case because of the differences it has with a Brewing Stand.",
       "",
+      "Cauldrons are the primary tool of Mundane Alchemy. Simply fill it with water, ensure it is over a campfire (not a soul fire one), a magma block or an ordinary fire and you're half way done. The next step is to throw items in the Cauldron of water and then use natural ash on it. Something will happen because even if the recipe doesn't exist, there will be a reaction. Luckily, following any vanilla potion recipe should be alright.",
+      "",
+      "Brewing this way does not need Blaze Powder or netherwarts (netherwarts should just be avoided in general, unless you have use for Awkward Potions on its own). This style also follows the principle of splashing, lingering, strengthening and lengthening (where possible and where allowed), so simply adding the necessary ingredients that do this §aalong with the reagent§r is enough. A simple recipe I always use when teaching is the §cPotion of Weakness§r. Simply throw in a Fermented Spider Eye, use your natural ash and whoosh! A single bottle of Weakness waiting to be drunk. If I wanted a §cSplash Potion of Weakness§r instead, I would've thrown in Fermented Spider Eye and Gunpowder.",
+      "",
+      "There are drawbacks to Mundane Alchemy though; the principle of corruption does not work, so dropping in Fermented Spider Eye as an addition to a recipe like it is Gunpowder will practically always give Thick Potion. Speaking of Thick Potion, Mundane Alchemy always works, in that the reagent(s) are always consumed. However, recipes seen as invalid will give Thick Potion so interpret it as you will.",
+      "",
+      "An additional but important thing to note is that, on your own, the conversion rate with Mundane Alchemy is 1 bucket of water to 1 bottle of potion. When you have caught the eyes of certain powers that influence certain things, the chances of you getting more than 1 bottle from this process gets higher but until then, this is law. if an opinion is necessary though, a bottle is better than none.",
+      "\n"
+    ],
+    "buttons": [
+      {
+        "unlockTag": "glmr:fledgling_flower_alchemist",
+        "name": "Suspicious Brewing",
+        "icon": "textures/items/suspicious_stew.png",
+        "toPage": "alchemy.mundane_alchemy.flowers"
+      },
+      {
+        "name": "Back",
+        "icon": "textures/ui/book_arrowleft_default.png",
+        "toPage": "alchemy.preface"
+      }
+    ]
+  },
+  "alchemy.mundane_alchemy.flowers": {
+    "entryTag": "glmr:fledgling_flower_alchemist",
+    "title": "Suspicious Brewing",
+    "lines": [
+      "Mundane Alchemy relies on vanilla recipes. That is what unimaginative alchemists who don't understand that flowers are important will tell you. Suspicious Stews exist, and there are Mundane Alchemy recipes that seem to draw on and utilize these concepts.",
+      "",
+      "Experimentation is the king of discovery (and the killer of the careless, but ignore that last bit for now) so I will not take the joys of discovery away from you by giving you all the recipes. That sounds boring. However, I will impart on you 4 important hints:",
+      "(-) §cRed Mushrooms§r never create anything nice and tasty.",
+      "(-) §nBrown Mushrooms§r never create anything bad and disgusting.",
+      "(-) §cRed Mushrooms§r and §nBrown Mushrooms§r together is a crime.",
+      "(-) §6Glowstone Dust§r and §mRedstone Dust§r do not mix well with flowers and mushrooms.",
+      "",
+      "Equipped with that knowledge, I'm sure you will fox out any mysteries Mundane Alchemy has for you. And one more thing: the stew flowers may be necessary as you experiment but an additional flower type or so isn't always illegal.",
       "\n"
     ],
     "buttons": [
       {
         "name": "Back",
         "icon": "textures/ui/book_arrowleft_default.png",
-        "toPage": "preface"
+        "toPage": "alchemy.mundane_alchemy"
       }
     ]
   },
@@ -146,7 +229,7 @@ export const bookOfMirrors = {
   "hidden_secret": {
     "title": "Hidden Entry",
     "lines": [
-      "The nature of this entry is obscured to you. Continue to interact with the various aspects and wonders of Glamyr and eventually, it will reveal itself to you.",
+      "The nature of this entry is obscured to you. Continue to interact with the various Crafts and wonders of Glamyr and eventually, it will reveal itself to you.",
       "\n"
     ],
     "buttons": [

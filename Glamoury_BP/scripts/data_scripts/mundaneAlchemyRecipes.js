@@ -148,7 +148,7 @@ export const mundaneAlchemyRecipes = {
       "effectType": "minecraft:strength"
     }
   },
-  "minecraft:glistering_melon": {
+  "minecraft:glistering_melon_slice": {
     "augments": {
       // Turns the potion into a Splash Potion
       "minecraft:gunpowder": {
@@ -382,7 +382,7 @@ export const mundaneAlchemyRecipes = {
       "effectType": "minecraft:slow_falling"
     }
   },
-  "minecraft:ice_cube": {
+  "minecraft:ice_ball": {
     "augments": {
       // Turns the potion into a Splash Potion
       "minecraft:gunpowder": {
@@ -430,7 +430,7 @@ export const mundaneAlchemyRecipes = {
       "effectType": "minecraft:wind_charged"
     }
   },
-  "minecraft:cobweb": {
+  "minecraft:web": {
     "augments": {
       // Turns the potion into a Splash Potion
       "minecraft:gunpowder": {

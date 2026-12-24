@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.41",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "glmr:craft_guide_book"
+    },
+    "tags": ["crafting_table"],
+    "ingredients": [
+      "minecraft:book",
+      "minecraft:purple_dye",
+      "minecraft:wheat_seeds"
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:book",
+        "context": "AlwaysUnlocked"
+      },
+      {
+        "item": "minecraft:wheat_seeds",
+        "context": "AlwaysUnlocked"
+      }
+    ],
+    "result": {
+      "item": "glmr:guide"
+    }
+  }
+}

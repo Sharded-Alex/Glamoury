@@ -1,6 +1,8 @@
 ## Items
 item.glmr:natural_ash.name=Natural Ash
 tile.glmr:natural_ash.tooltip=Used for §aMundane Alchemy§r
+item.glmr:guide.name=Book of Mirrors
+tile.glmr:guide.tooltip=§bThe guidebook to Glamoury!§r
 
 ## Blocks
 
