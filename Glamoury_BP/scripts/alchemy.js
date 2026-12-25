@@ -8,20 +8,16 @@ const normalHeat = {
   "minecraft:lit_furnace": {},
   "minecraft:campfire": {
     "states": {
-      "extinguished": "false"
+      "extinguished": false
     }
   },
-  "minecraft:copper_campfire": {
-    "states": {
-      "extinguished": "false"
-    }
-  }
+  "minecraft:lava": {}
 }
 const soulHeat = {
   "minecraft:soul_fire": {},
   "minecraft:soul_campfire": {
     "states": {
-      "extinguished": "false"
+      "extinguished": false
     }
   }
 }
@@ -34,7 +30,7 @@ function checkHeat(block, heatType = "normal") {
     let blockBelow = block.below(1);
     let blockType = blockBelow.typeId;
     let blockStates = blockBelow.permutation.getAllStates();
-  
+
     if (heatType == "normal") {
       if (normalHeat[blockType] == undefined) {
         return false;
@@ -69,6 +65,8 @@ function checkHeat(block, heatType = "normal") {
         }
       }
     }
+
+    return true;
   } catch (e) {
     console.warn("Some kind of error");
     console.warn(e);

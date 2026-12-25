@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Glamoury BP",
-    "description": "Fall into the puddle that is witchcraft and sink beneath the ocean that lies below...",
+    "description": "Fall into the puddle that whispers witchcraft and sink beneath the ocean that lies below...",
     "uuid": "39ef95ce-89b2-4172-a00c-9fa01015883e",
     "version": [
       1,
       0,
-      803
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         1,
         0,
-        803
+        1
       ]
     },
     {
@@ -43,7 +43,7 @@
 			"version": [
 				1,
 				0,
-				803
+				1
 			]
 		},
     {

@@ -23,7 +23,7 @@ export const progressionPickups = {
   }
 }
 export const progressionItemHeld = {
-  "minecraft:book": {
+  "glmr:guide": {
     "tag": "glmr:fledgling",
     "unlocks": [
       "Practical Witchcraft"
@@ -172,7 +172,7 @@ export const bookOfMirrors = {
     "hint": [
       "Cauldrons have been a traditional part of alchemy since, well, forever. The cauldrons you are used to do not have the capacity to create potions though. Or, to be more specific, that is what §oyou§r believe. Clearly, you've never tried using natural ash on a cauldron full of water with literally anything in it. If that isn't a form of alchemy, nothing is.",
       "",
-      "Bottling and holding the contents might reveal something or maybe studying a potion.",
+      "Bottling and holding the contents might reveal something, or maybe studying a potion.",
       "\n"
     ],
     "lines": [
@@ -190,6 +190,7 @@ export const bookOfMirrors = {
     "buttons": [
       {
         "unlockTag": "glmr:fledgling_flower_alchemist",
+        "hintButtonTag": "glmr:fledgling_alchemist",
         "name": "Suspicious Brewing",
         "icon": "textures/items/suspicious_stew.png",
         "toPage": "alchemy.mundane_alchemy.flowers"
@@ -203,7 +204,16 @@ export const bookOfMirrors = {
   },
   "alchemy.mundane_alchemy.flowers": {
     "entryTag": "glmr:fledgling_flower_alchemist",
+    "hintTag": "glmr:fledgling_alchemist",
     "title": "Suspicious Brewing",
+    "hint": [
+      "Normal potion reagents are fairly specific things. Like really, who thinks to brew the tears of a Ghast? What genuinely possessed someone to try drinking Blaze Powder infused water? It really is baffling.",
+      "",
+      "All the same, there have been tamer attempts at infusing 'magic' or 'effects' in normal foods with suspicious soup. The name says it all really, but it really makes you wonder... could Mundane Alchemy have some variation? I doubt it. I don't see stew coming up out of the Cauldron anytime soon but maybe...",
+      "",
+      "The secret would definitely hide in the things that all suspicious stews have in common.",
+      "\n",
+    ],
     "lines": [
       "Mundane Alchemy relies on vanilla recipes. That is what unimaginative alchemists who don't understand that flowers are important will tell you. Suspicious Stews exist, and there are Mundane Alchemy recipes that seem to draw on and utilize these concepts.",
       "",

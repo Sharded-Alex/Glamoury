@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "Glamoury RP",
-    "description": "Even reality can be beguiled with the right words.",
+    "description": "Even reality can be beguiled with the right actions.",
     "uuid": "9713d8da-447b-47b3-8462-d9465dea0a26",
     "version": [
       1,
       0,
-      803
+      1
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         1,
         0,
-        803
+        1
       ]
     }
   ],
@@ -32,7 +32,7 @@
 			"version": [
 				1,
 				0,
-				803
+				1
 			]
 		}
   ],
